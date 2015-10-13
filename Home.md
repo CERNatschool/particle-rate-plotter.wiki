@@ -61,3 +61,23 @@ For the MX-10 data set (chip ID B06-W0212):
 ```
 
 ##Plotting the time profile
+First convert the data set into a binary file of the frame start times, acquisition times, and number of hit pixels in the frame with the following command:
+```bash
+[gridpp@localhost particle-rate-plotter]$ python get-pixel-rate-binary.py testdata/B06-0212/2014-04-02-150255/ ../tmp-mx10/
+*
+*==================================================*
+* CERN@school - Getting the pixel rate binary file *
+*==================================================*
+* Conversion complete.
+* A binary file of start time, acquisition time and the
+* number of hit pixels can be found in:
+* '../tmp-mx10/B06-W0212_2014-04-02-140255.bin'
+```
+Then make a plot of the hit pixels per second with the following command:
+```bash
+[gridpp@localhost particle-rate-plotter]$ python profile-data-by-day.py ../tmp-mx10/B06-W0212_2014-04-02-140255.bin ../tmp-mx10/ 2014-04-02-UTC -1 0
+[...output...]
+* Profile plots made for Wed Apr  2 00:00:00 2014.
+* These can be viewed with the following command:
+* $ firefox ../tmp-mx10/2014-04-02-UTC/pixel-profile.html &
+```
